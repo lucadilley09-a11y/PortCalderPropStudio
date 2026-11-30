@@ -3,7 +3,9 @@ on:
   push:
     branches: [main]
     paths:
-      - 'engine3d/**'
+      - '*.html'
+      - '*.js'
+      - '*.css'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
