@@ -11,7 +11,9 @@ A dependency-free, browser-based 3D prop editor built on the local GE WebGL2 eng
 - Primitive creation: cube, sphere, cylinder, cone, plane, and ring.
 - Starter props: wooden crate, park bench, and streetlight.
 - Object inspector for position, rotation, scale, color, roughness, and metallic.
-- Axis transform gizmos that remain inside the viewport, grid snapping, multi-selection, grouping, and ungrouping.
+- Perspective-correct ray-based object selection, visible selection bounds, and axis transform gizmos.
+- Grid snapping, multi-selection, grouping, and ungrouping.
+- Scene hierarchy visibility toggles and edit locks, plus Focus Selection (F) and Frame All (Home).
 - Scene hierarchy, duplicate/delete, undo/redo, and project JSON export/import.
 - Local IndexedDB autosave with automatic recovery after refresh.
 
@@ -36,7 +38,9 @@ A dependency-free, browser-based 3D prop editor built on the local GE WebGL2 eng
 - Select / Move / Rotate / Scale: toolbar buttons
 - Alt + 1 / 2 / 3 / 4: Select / Move / Rotate / Scale
 - Drag the X / Y / Z gizmo handles to transform selected objects
-- Shift + click: add or remove an object from the selection
+- Click: select the object under the cursor; Shift + click: add or remove an object from the selection
+- F: frame the current selection; Home: frame all visible objects
+- In the hierarchy, use the eye control to hide/show an object and the diamond control to lock/unlock editing
 - Group / Ungroup: combine selected objects for coordinated transforms
 - Snap: enable grid snapping; use the adjacent selector to choose the increment
 - Ctrl + S: export the project
@@ -50,4 +54,4 @@ The editor detects common low-memory / low-core devices and starts at a reduced 
 
 ## Current limitations
 
-This is an active milestone, not a finished professional modeling suite. Full vertex/edge/face editing, UV unwrapping, texture painting, imported mesh formats, collision and LOD authoring, animation authoring, and Unreal export are still planned. The current project format preserves primitive objects and the built-in grouped props; imported complex meshes are not supported yet.
+Phase 3 adds core scene-management and viewport-navigation workflows. This is an active milestone, not a finished professional modeling suite. Full vertex/edge/face editing, UV unwrapping, texture painting, imported mesh formats, collision and LOD authoring, animation authoring, and Unreal export are still planned. The current project format preserves primitive objects and the built-in grouped props; imported complex meshes are not supported yet.
