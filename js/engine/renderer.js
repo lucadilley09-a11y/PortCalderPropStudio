@@ -47,10 +47,10 @@
       if (!gl) throw new Error('WebGL2 is not available in this browser or on this GPU.');
       this.gl = gl;
       this.canvas = canvas;
-      this.maxPointLights = opts.maxPointLights || 16;
-      this.pixelRatio = Math.min(window.devicePixelRatio || 1, opts.maxPixelRatio || 1.25);
-      this.renderScale = 1;
-      this.shadows = { enabled: true, size: opts.shadowMapSize || 1024, distance: 55, normalBias: 0.05 };
+      this.maxPointLights = opts.maxPointLights || 4;
+      this.pixelRatio = Math.min(window.devicePixelRatio || 1, opts.maxPixelRatio || 1);
+      this.renderScale = opts.renderScale || 0.85;
+      this.shadows = { enabled: opts.shadows !== false, size: opts.shadowMapSize || 1024, distance: 55, normalBias: 0.05 };
       this.stats = { drawCalls: 0, triangles: 0, visible: 0, total: 0, shadowCasters: 0, lights: 0 };
       this.width = 0;
       this.height = 0;
