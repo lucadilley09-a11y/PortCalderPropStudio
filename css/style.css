@@ -21,3 +21,7 @@
 
 /* Keep the editor lightweight on integrated GPUs: the translucent panels are already nearly opaque. */
 .topbar,.panel,#stage2-tools{backdrop-filter:none;-webkit-backdrop-filter:none;}
+
+#pc-transform-gizmo .pc-axis-line{height:4px;}
+#pc-transform-gizmo .pc-axis-line>span{height:4px;}
+#pc-transform-gizmo .pc-axis-line button{touch-action:none;user-select:none;-webkit-user-select:none;}
