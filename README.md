@@ -21,7 +21,7 @@ A dependency-free browser application built on the supplied GE-3D-Engine. It use
 - Move/rotate/scale values in the inspector; move tool supports viewport dragging.
 - Material base color, roughness, and metallic controls.
 - Scene hierarchy, undo/redo, project JSON download, project JSON drag-and-drop loading.
-- Best-effort local autosave through IndexedDB.
+- Local IndexedDB autosave with automatic recovery after refresh; project export also updates the local backup.
 
 ## Controls
 
