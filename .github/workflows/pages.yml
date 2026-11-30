@@ -27,7 +27,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: engine3d
+          path: .
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
