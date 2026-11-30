@@ -4,8 +4,8 @@ on:
     branches: [main]
     paths:
       - '*.html'
-      - '*.js'
-      - '*.css'
+      - 'css/**'
+      - 'js/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
