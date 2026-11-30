@@ -13,7 +13,7 @@ A dependency-free browser application built on the supplied GE-3D-Engine. It use
 - Minimal dark interface with collapsible asset and properties panels.
 - Existing GE WebGL2 renderer retained.
 - Lightweight workshop scene with a floor and sample objects.
-- First-person character controls and a detached free camera; no third-person mode.
+- First-person character controls and a detached free camera; no third-person mode. New assets spawn in front of the active editor camera.
 - WASD navigation; Shift to move faster; right mouse drag to look around.
 - Basic shape creation: cube, sphere, cylinder, cone, plane.
 - Starter props: crate, bench, streetlight.
