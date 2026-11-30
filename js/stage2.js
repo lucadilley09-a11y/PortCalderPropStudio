@@ -46,7 +46,7 @@
  window.addEventListener('pointermove',e=>{if(!gd)return;const d=gd,px=(e.clientX-d.x)*d.nx+(e.clientY-d.y)*d.ny,amount=px/d.len*d.world,i={x:0,y:1,z:2}[d.axis];d.nodes.forEach((n,j)=>{const b=d.before[j];if(d.mode==='move'){const p=b.p.slice();p[i]=snapValue(p[i]+amount,'position');n.setPosition(...p);}else if(d.mode==='rotate'){const r=b.r.slice();r[i]=snapValue(r[i]*180/Math.PI+px*.65,'rotation')*Math.PI/180;n.setRotation(...r);n._studioEuler=r;}else{const s=b.s.slice();s[i]=Math.max(.05,snapValue(s[i]*(1+px/115),'scale'));n.setScale(...s);}});A.syncInspector();A.mark();});
  window.addEventListener('pointerup',()=>gd=null);window.addEventListener('pointercancel',()=>gd=null);
  const lock=$('#pc-lock');function lockState(){locked=document.pointerLockElement===canvas;lock.hidden=A.getCameraMode()!=='first';lock.textContent=locked?'Mouse locked · Esc':'Lock mouse';}
- lock.onclick=()=>{if(locked)document.exitPointerLock();else try{canvas.requestPointerLock();}catch(_){}};
+ lock.onclick=()=>{if(locked)document.exitPointerLock();else try{const result=canvas.requestPointerLock();if(result&&result.catch)result.catch(()=>{});}catch(_){}};
  document.addEventListener('pointerlockchange',lockState);
  window.addEventListener('mousemove',e=>{if(!locked||A.getCameraMode()!=='first')return;const nextYaw=A.camera.yaw-e.movementX*.0024,nextPitch=clamp(A.camera.pitch-e.movementY*.0024,-1.48,1.48);A.setOrientation(nextYaw,nextPitch);});
  window.addEventListener('keydown',e=>{if(e.code==='Escape'&&locked)document.exitPointerLock();});
