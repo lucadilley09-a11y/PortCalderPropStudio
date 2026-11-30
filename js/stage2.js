@@ -4,7 +4,7 @@
  let snap=true,step=.25,angle=15,selection=A.getSelected()?[A.getSelected()]:[],groupId=1,locked=false,speed=12,phase=0,playerY=0,vy=0;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const snapValue=(v,k)=>snap&&Number.isFinite(v)?Math.round(v/(k==='rotation'?angle:step))*(k==='rotation'?angle:step):v;A.snapValue=snapValue;
- const tools=document.createElement('div');tools.id='stage2-tools';tools.innerHTML='<span class="pc-tools-label">EDIT</span><label class="pc-check"><input id="pc-snap" type="checkbox" checked> Snap</label><select id="pc-grid" aria-label="Grid step"><option value=".1">0.1</option><option value=".25" selected>0.25</option><option value=".5">0.5</option><option value="1">1</option></select><i></i><button id="pc-group">Group</button><button id="pc-ungroup">Ungroup</button><i></i><select id="pc-quality" aria-label="Graphics quality"><option value="auto">Auto</option><option value="performance">Performance</option><option value="balanced">Balanced</option><option value="quality">Quality</option></select><button id="pc-lock" hidden>Lock mouse</button><small id="pc-count">1 selected</small>';document.body.append(tools);
+ const tools=document.createElement('div');tools.id='stage2-tools';tools.innerHTML='<span class="pc-tools-label">EDIT</span><label class="pc-check"><input id="pc-snap" type="checkbox" checked> Snap</label><select id="pc-grid" aria-label="Grid step"><option value=".1">0.1</option><option value=".25" selected>0.25</option><option value=".5">0.5</option><option value="1">1</option></select><i></i><button id="pc-group">Group</button><button id="pc-ungroup">Ungroup</button><i></i><select id="pc-array-count" aria-label="Array copies"><option value="2">2 copies</option><option value="3" selected>3 copies</option><option value="4">4 copies</option><option value="5">5 copies</option><option value="8">8 copies</option></select><button id="pc-array">Array</button><button id="pc-mirror">Mirror</button><select id="pc-axis" aria-label="Axis"><option value="x">X</option><option value="y">Y</option><option value="z">Z</option></select><button id="pc-align">Align</button><button id="pc-distribute">Distribute</button><i></i><select id="pc-quality" aria-label="Graphics quality"><option value="auto">Auto</option><option value="performance">Performance</option><option value="balanced">Balanced</option><option value="quality">Quality</option></select><button id="pc-lock" hidden>Lock mouse</button><small id="pc-count">1 selected</small>';document.body.append(tools);
  const gizmo=document.createElement('div');gizmo.id='pc-transform-gizmo';gizmo.innerHTML='<div class="pc-axis-line" data-axis="x"><span></span><button data-axis="x">X</button></div><div class="pc-axis-line" data-axis="y"><span></span><button data-axis="y">Y</button></div><div class="pc-axis-line" data-axis="z"><span></span><button data-axis="z">Z</button></div>';document.body.append(gizmo);
  const lines={};gizmo.querySelectorAll('.pc-axis-line').forEach(e=>lines[e.dataset.axis]=e);
  const frame=document.createElement('div');frame.id='pc-selection-frame';frame.innerHTML='<span></span>';document.body.append(frame);const frameLabel=frame.querySelector('span');
@@ -14,6 +14,42 @@
  canvas.addEventListener('pointerdown',e=>{if(e.button!==0||!e.shiftKey)return;const n=A.pick(e.clientX,e.clientY);if(!n)return;e.preventDefault();e.stopImmediatePropagation();const m=members(n);if(m.every(x=>selection.includes(x)))setSel(selection.filter(x=>!m.includes(x)),n);else setSel([...selection,...m],n);},true);
  $('#pc-group').onclick=()=>{if(selection.length<2)return;A.checkpoint();let id;do{id='pc-group-'+groupId++;}while(A.objects.some(n=>n._pcGroup===id));selection.forEach(n=>n._pcGroup=id);A.mark();setSel(selection);};
  $('#pc-ungroup').onclick=()=>{const ids=new Set(selection.map(n=>n._pcGroup).filter(Boolean));if(!ids.size)return;A.checkpoint();A.objects.forEach(n=>{if(ids.has(n._pcGroup))n._pcGroup=null;});A.mark();setSel(selection);};
+
+ function cloneMesh(source,position,name){
+  if(!source||!source.isMesh)return null;
+  const n=A.add(source._studioType||'box',name||source.name+' copy',{material:source.material,position,scale:Array.from(source.scale),color:source._studioColor||'#a5a8ad'});
+  const rot=(source._studioEuler||[0,0,0]).slice();n.setRotation(...rot);n._studioEuler=rot.slice();n._pcGroup=null;n.visible=true;n._pcLocked=false;return n;
+ }
+ function selectedMeshes(){return selection.filter(n=>n&&n.isMesh&&!n._pcLocked);}
+ $('#pc-array').onclick=()=>{
+  const src=selectedMeshes();if(!src.length){A.toast?.('Select one or more mesh objects first');return;}
+  const count=+$('#pc-array-count').value||3,axis=$('#pc-axis').value,idx={x:0,y:1,z:2}[axis];
+  A.checkpoint();const created=[];
+  src.forEach((n,si)=>{const gap=Math.max(.5,Math.abs(n.scale[idx])+.35);for(let k=1;k<=count;k++){const p=Array.from(n.position);p[idx]+=gap*k;const copy=cloneMesh(n,p,n.name+' '+(k+1));if(copy)created.push(copy);}});
+  if(created.length){setSel(created,created[0]);A.mark();A.toast?.('Created '+created.length+' array objects');}
+ };
+ $('#pc-mirror').onclick=()=>{
+  const src=selectedMeshes();if(!src.length){A.toast?.('Select mesh objects to mirror');return;}
+  const axis=$('#pc-axis').value,idx={x:0,y:1,z:2}[axis],pivot=src.reduce((v,n)=>v+n.position[idx],0)/src.length;
+  A.checkpoint();const created=[];
+  src.forEach(n=>{const p=Array.from(n.position);p[idx]=2*pivot-p[idx];const copy=cloneMesh(n,p,n.name+' mirrored');if(copy)created.push(copy);});
+  if(created.length){setSel(created,created[0]);A.mark();A.toast?.('Mirrored across '+axis.toUpperCase());}
+ };
+ $('#pc-align').onclick=()=>{
+  if(selection.length<2){A.toast?.('Select at least two objects');return;}
+  const src=selection.filter(n=>!n._pcLocked);if(src.length<2)return;
+  const axis=$('#pc-axis').value,idx={x:0,y:1,z:2}[axis],target=src[0].position[idx];
+  A.checkpoint();src.slice(1).forEach(n=>{const p=Array.from(n.position);p[idx]=target;n.setPosition(...p);});
+  A.mark();A.toast?.('Aligned '+axis.toUpperCase());
+ };
+ $('#pc-distribute').onclick=()=>{
+  if(selection.length<3){A.toast?.('Select at least three objects');return;}
+  const axis=$('#pc-axis').value,idx={x:0,y:1,z:2}[axis],src=selection.filter(n=>!n._pcLocked).slice().sort((a,b)=>a.position[idx]-b.position[idx]);
+  if(src.length<3)return;const lo=src[0].position[idx],hi=src[src.length-1].position[idx];
+  A.checkpoint();src.forEach((n,i)=>{if(i===0||i===src.length-1)return;const p=Array.from(n.position);p[idx]=lo+(hi-lo)*i/(src.length-1);n.setPosition(...p);});
+  A.mark();A.toast?.('Distributed '+axis.toUpperCase());
+ };
+
  $('#pc-snap').onchange=e=>snap=e.target.checked;$('#pc-grid').onchange=e=>step=+e.target.value||.25;
  $('#pc-quality').onchange=e=>{const v=e.target.value,r=A.renderer;if(v==='auto'){A.engine.adaptiveResolution=true;r.renderScale=A.lowPowerDevice?.66:.82;}else{A.engine.adaptiveResolution=false;r.renderScale={performance:.56,balanced:.74,quality:.92}[v];}r.resize();};
  function cameraBasis(){const c=A.camera,sy=Math.sin(c.yaw),cy=Math.cos(c.yaw),sp=Math.sin(c.pitch),cp=Math.cos(c.pitch);return{forward:[-sy*cp,sp,-cy*cp],right:[cy,0,-sy],up:[sy*sp,cp,cy*sp]};}

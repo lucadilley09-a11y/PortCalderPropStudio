@@ -60,16 +60,20 @@ function pick(x,y){
  const forward=[-sy*cp,sp,-cy*cp],right=[cy,0,-sy],up=[sy*sp,cp,cy*sp];
  const direction=forward.map((v,i)=>v+right[i]*nx*tan*aspect+up[i]*ny*tan),length=Math.hypot(...direction);
  for(let i=0;i<3;i++)direction[i]/=length||1;
- let best=null,bestDistance=Infinity;
+ let best=null,bestDistance=Infinity,bestScreen=Infinity;
+ const focal=rect.height/(2*tan),px=x-rect.left,py=y-rect.top;
  for(const n of objects){
-  if(!n||n.visible===false)continue;
+  if(!n||n.visible===false||n._pcLocked)continue;
   const scale=n.scale?Math.max(Math.abs(n.scale[0]),Math.abs(n.scale[1]),Math.abs(n.scale[2])):1;
-  const radius=Math.max(.16,(n.mesh?n.mesh.radius*scale:(n._studioPickRadius||.24))*1.12);
+  const radius=Math.max(.22,(n.mesh?n.mesh.radius*scale:(n._studioPickRadius||.35))*1.2);
   const ox=camera.position[0]-n.position[0],oy=camera.position[1]-n.position[1],oz=camera.position[2]-n.position[2];
   const b=ox*direction[0]+oy*direction[1]+oz*direction[2],c=ox*ox+oy*oy+oz*oz-radius*radius,disc=b*b-c;
-  if(disc<0)continue;
-  const root=Math.sqrt(disc);let distance=-b-root;if(distance<camera.near)distance=-b+root;
-  if(distance>=camera.near&&distance<=camera.far&&distance<bestDistance){best=n;bestDistance=distance;}
+  if(disc>=0){const root=Math.sqrt(disc);let distance=-b-root;if(distance<camera.near)distance=-b+root;if(distance>=camera.near&&distance<=camera.far&&distance<bestDistance){best=n;bestDistance=distance;}}
+  const dx=n.position[0]-camera.position[0],dy=n.position[1]-camera.position[1],dz=n.position[2]-camera.position[2],depth=dx*forward[0]+dy*forward[1]+dz*forward[2];
+  if(depth<=camera.near)continue;
+  const sx=rect.width*.5+(dx*right[0]+dy*right[1]+dz*right[2])*focal/depth,sy2=rect.height*.5-(dx*up[0]+dy*up[1]+dz*up[2])*focal/depth;
+  const screenRadius=Math.max(12,Math.min(110,focal*radius/depth)),dist=Math.hypot(px-sx,py-sy2);
+  if(dist<=screenRadius*1.18&&dist/screenRadius<bestScreen){bestScreen=dist/screenRadius;if(!best||depth<bestDistance){best=n;bestDistance=depth;}}
  }
  return best;
 }
