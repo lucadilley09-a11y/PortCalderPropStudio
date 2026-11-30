@@ -13,7 +13,7 @@ A dependency-free browser application built on the supplied GE-3D-Engine. It use
 - Minimal dark interface with collapsible asset and properties panels.
 - Existing GE WebGL2 renderer retained.
 - Lightweight workshop scene with a floor and sample objects.
-- Third-person, first-person, and free camera modes.
+- First-person character controls and a detached free camera; no third-person mode.
 - WASD navigation; Shift to move faster; right mouse drag to look around.
 - Basic shape creation: cube, sphere, cylinder, cone, plane.
 - Starter props: crate, bench, streetlight.
@@ -25,9 +25,8 @@ A dependency-free browser application built on the supplied GE-3D-Engine. It use
 
 ## Controls
 
-- WASD: move the workshop character/camera
-- Shift: move faster
-- Right mouse drag: look around
+- Free camera: WASD to move, Space / C to rise or descend, Shift to move faster, right mouse drag to look around
+- First person: click Lock mouse, use WASD to move, mouse to look, Space to jump
 - Q / W / E / R: select / move / rotate / scale tool
 - Ctrl+S: download project
 - Ctrl+Z / Ctrl+Y: undo / redo
@@ -35,4 +34,4 @@ A dependency-free browser application built on the supplied GE-3D-Engine. It use
 
 ## Important limitations of this first milestone
 
-This is a working foundation, not the completed modeling application. The first milestone does not yet include professional mesh editing, UV tools, texture painting, 3D model file import, true transform gizmo handles, collision/LOD authoring, or Unreal export. The character is currently a simple placeholder. Those belong to later roadmap stages. The current project file format serializes the primitive scene data; complex mesh and imported asset serialization will be added with the asset pipeline.
+This is a working foundation, not the completed modeling application. The first milestone does not yet include professional mesh editing, UV tools, texture painting, 3D model file import, true transform gizmo handles, collision/LOD authoring, or Unreal export. The workshop character is a lightweight low-poly model with basic walking motion. Those belong to later roadmap stages. The current project file format serializes the primitive scene data; complex mesh and imported asset serialization will be added with the asset pipeline.
