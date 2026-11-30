@@ -105,7 +105,7 @@
           this._resolutionTimer += 0.5;
           if (this._resolutionTimer >= 1.5) {
             const scale = this.renderer.renderScale;
-            if (this.fps < 48 && scale > 0.65) this.renderer.renderScale = Math.max(0.65, +(scale - 0.10).toFixed(2));
+            if (this.fps < 48 && scale > 0.50) this.renderer.renderScale = Math.max(0.50, +(scale - 0.10).toFixed(2));
             else if (this.fps > 58 && scale < 1) this.renderer.renderScale = Math.min(1, +(scale + 0.05).toFixed(2));
             this._resolutionTimer = 0;
           }
