@@ -1,7 +1,7 @@
 'use strict';
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], canvas=$('#view'), error=$('#error');
-let engine;try{engine=new GE.Engine(canvas,{stats:false,maxPixelRatio:1.25,shadowMapSize:1024,adaptiveResolution:true});engine.input.pointerLockEnabled=false;}catch(e){error.style.display='block';error.textContent='Unable to initialize WebGL2. '+e.message;return;}
+let engine;try{engine=new GE.Engine(canvas,{stats:false,antialias:false,maxPixelRatio:1,renderScale:0.85,shadowMapSize:1024,shadows:false,maxPointLights:4,adaptiveResolution:true});engine.input.pointerLockEnabled=false;}catch(e){error.style.display='block';error.textContent='Unable to initialize WebGL2. '+e.message;return;}
 const {scene,camera,renderer}=engine,{Geometry,Material,MeshNode,Node}=GE;
 const mats={ground:new Material({color:0x59616a,roughness:.92}),default:new Material({color:0xa5a8ad,roughness:.72,metallic:.05}),wood:new Material({color:0x805b3d,roughness:.9}),metal:new Material({color:0x343b43,roughness:.34,metallic:.82}),glass:new Material({color:0x6c9db4,roughness:.16,metallic:.15})};
 const meshCache={};function mesh(type){if(!meshCache[type]){let g;switch(type){case'box':g=Geometry.box(1,1,1);break;case'sphere':g=Geometry.sphere(1,24,16);break;case'cylinder':g=Geometry.cylinder(.5,.5,1,20);break;case'cone':g=Geometry.cone(.5,1,20);break;case'plane':g=Geometry.plane(1,1);break;default:g=Geometry.box(1,1,1);}meshCache[type]=renderer.createMesh(g);}return meshCache[type];}
