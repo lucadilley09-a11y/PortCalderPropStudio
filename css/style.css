@@ -115,3 +115,24 @@ body{background:#101820;color:#edf4fa;letter-spacing:.04px}
 #pc-count{padding:0 6px;color:#a6b8c8;white-space:nowrap}
 @media(max-width:1050px){#stage2-tools{max-width:calc(100vw - 24px);top:115px;left:12px;right:12px;transform:none;flex-wrap:wrap;justify-content:center}}
 @media(max-width:600px){#stage2-tools{top:108px;gap:4px}#stage2-tools .pc-toolbar-spacer{display:none}#pc-count{display:none}.topbar{padding:0 8px}.brand{gap:6px}.brand-mark{width:29px;height:29px}.primary{padding:7px 9px}.viewport-tools{top:64px}}
+\n
+/* Phase 5: clearer creation library and calmer controls. */
+.panel.left{width:264px}
+.panel.right{width:270px}
+.asset-list{display:grid;gap:3px;padding:0 12px}
+.asset-list button{min-height:49px;padding:8px 9px;border:1px solid transparent;background:#1c2a36}
+.asset-list button>span{width:34px;height:34px;flex:0 0 34px;font-size:16px}
+.asset-list button div{font-size:11px;font-weight:600;color:#e0eaf2}
+.asset-list button small{font-weight:400;color:#91a5b7}
+.asset-list button b{font-size:15px;color:#9fc4e1}
+.hint{margin:15px 13px 18px;padding:12px;line-height:1.65}
+.hint b{color:#d5e6f4;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+#assetSearch{font-size:12px}
+#stage2-tools{gap:6px}
+#stage2-tools button,#stage2-tools select,#stage2-tools .pc-more summary{min-height:31px}
+#stage2-tools button:focus-visible,#stage2-tools select:focus-visible,.asset-list button:focus-visible,.shape-grid button:focus-visible{outline:2px solid #8bbce2;outline-offset:2px}
+.panel{scrollbar-width:thin;scrollbar-color:#40566a transparent}
+.panel::-webkit-scrollbar{width:7px}
+.panel::-webkit-scrollbar-thumb{background:#40566a;border-radius:8px}
+@media(max-width:850px){.panel.left{width:230px}.panel.right{width:230px}}
+@media(max-width:600px){.panel.left,.panel.right{width:min(275px,calc(100vw - 18px))}.asset-list button{min-height:45px}}
