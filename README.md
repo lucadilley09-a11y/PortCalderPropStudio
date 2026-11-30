@@ -1,37 +1,53 @@
-# Port Calder Prop Studio — Stage 1 prototype
+# Port Calder Prop Studio
 
-A dependency-free browser application built on the supplied GE-3D-Engine. It uses native HTML, CSS, JavaScript, WebGL2, Blob downloads, and IndexedDB where the browser permits it. No package manager, build step, framework, external library, or network connection is required.
+A dependency-free, browser-based 3D prop editor built on the local GE WebGL2 engine. The published app runs directly in Chrome or Edge; no package manager, external library, or account setup is required.
 
-## Run
+**Live editor:** https://lucadilley09-a11y.github.io/PortCalderPropStudio/
 
-1. Extract the ZIP.
-2. Open `engine3d/index.html` in a current desktop browser with WebGL2 enabled (Chrome or Edge recommended).
-3. If the browser blocks local-file storage, project download still works. IndexedDB autosave availability for `file://` pages varies by browser.
+## Current features
 
-## Current Stage 1 functionality
-
-- Minimal dark interface with collapsible asset and properties panels.
-- Existing GE WebGL2 renderer retained.
-- Lightweight workshop scene with a floor and sample objects.
-- First-person character controls and a detached free camera; no third-person mode. New assets spawn in front of the active editor camera.
-- WASD navigation; Shift to move faster; right mouse drag to look around.
-- Basic shape creation: cube, sphere, cylinder, cone, plane.
-- Starter props: crate, bench, streetlight.
-- Object selection by clicking, property editing, duplicate, delete.
-- Move/rotate/scale values in the inspector; move tool supports viewport dragging.
-- Material base color, roughness, and metallic controls.
-- Scene hierarchy, undo/redo, project JSON download, project JSON drag-and-drop loading.
-- Local IndexedDB autosave with automatic recovery after refresh; project export also updates the local backup.
+- First-person character mode and detached free camera. Third-person mode has been removed.
+- Chromebook-aware rendering defaults, adaptive resolution, disabled real-time shadows, and manual Auto / Performance / Balanced / Quality settings.
+- Primitive creation: cube, sphere, cylinder, cone, plane, and ring.
+- Starter props: wooden crate, park bench, and streetlight.
+- Object inspector for position, rotation, scale, color, roughness, and metallic.
+- Axis transform gizmos that remain inside the viewport, grid snapping, multi-selection, grouping, and ungrouping.
+- Scene hierarchy, duplicate/delete, undo/redo, and project JSON export/import.
+- Local IndexedDB autosave with automatic recovery after refresh.
 
 ## Controls
 
-- Free camera: WASD to move, Space / C to rise or descend, Shift to move faster, right mouse drag to look around
-- First person: click Lock mouse, use WASD to move, mouse to look, Space to jump
-- Q / W / E / R: select / move / rotate / scale tool
-- Ctrl+S: download project
-- Ctrl+Z / Ctrl+Y: undo / redo
-- Delete: delete selected object
+**Free camera**
+- WASD: move
+- Space / C: move up / down
+- Shift: move faster
+- Right mouse drag: look around
+- Mouse wheel: adjust camera movement speed
 
-## Important limitations of this first milestone
+**First person**
+- Select First Person, then click **Lock mouse**
+- WASD: move
+- Mouse: look
+- Space: jump
+- Shift: run
+- Escape: release the mouse
 
-This is a working foundation, not the completed modeling application. The first milestone does not yet include professional mesh editing, UV tools, texture painting, 3D model file import, true transform gizmo handles, collision/LOD authoring, or Unreal export. The workshop character is a lightweight low-poly model with basic walking motion. Those belong to later roadmap stages. The current project file format serializes the primitive scene data; complex mesh and imported asset serialization will be added with the asset pipeline.
+**Editing**
+- Select / Move / Rotate / Scale: toolbar buttons
+- Alt + 1 / 2 / 3 / 4: Select / Move / Rotate / Scale
+- Drag the X / Y / Z gizmo handles to transform selected objects
+- Shift + click: add or remove an object from the selection
+- Group / Ungroup: combine selected objects for coordinated transforms
+- Snap: enable grid snapping; use the adjacent selector to choose the increment
+- Ctrl + S: export the project
+- Ctrl + Z / Ctrl + Y: undo / redo
+- Delete: delete the selected object
+- Drag a .pcps project file onto the viewport to open it
+
+## Performance
+
+The editor detects common low-memory / low-core devices and starts at a reduced render scale. Auto quality adjusts resolution when frame rate remains low or recovers. Performance mode prioritizes frame rate; Quality mode raises resolution. All modes keep real-time shadows and antialiasing disabled to reduce load on integrated GPUs.
+
+## Current limitations
+
+This is an active milestone, not a finished professional modeling suite. Full vertex/edge/face editing, UV unwrapping, texture painting, imported mesh formats, collision and LOD authoring, animation authoring, and Unreal export are still planned. The current project format preserves primitive objects and the built-in grouped props; imported complex meshes are not supported yet.
