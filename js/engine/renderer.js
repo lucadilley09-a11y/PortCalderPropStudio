@@ -48,9 +48,9 @@
       this.gl = gl;
       this.canvas = canvas;
       this.maxPointLights = opts.maxPointLights || 16;
-      this.pixelRatio = Math.min(window.devicePixelRatio || 1, opts.maxPixelRatio || 2);
+      this.pixelRatio = Math.min(window.devicePixelRatio || 1, opts.maxPixelRatio || 1.25);
       this.renderScale = 1;
-      this.shadows = { enabled: true, size: opts.shadowMapSize || 2048, distance: 75, normalBias: 0.05 };
+      this.shadows = { enabled: true, size: opts.shadowMapSize || 1024, distance: 55, normalBias: 0.05 };
       this.stats = { drawCalls: 0, triangles: 0, visible: 0, total: 0, shadowCasters: 0, lights: 0 };
       this.width = 0;
       this.height = 0;
