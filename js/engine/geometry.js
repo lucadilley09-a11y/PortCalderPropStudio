@@ -97,6 +97,34 @@
       return finish(pos, nor, uv, ind);
     },
 
+    /** Low-poly torus centered on the origin, with its hole along Y. */
+    torus(majorRadius = 0.65, tubeRadius = 0.18, radialSegments = 24, tubularSegments = 10) {
+      const pos = [], nor = [], uv = [], ind = [];
+      const radial = Math.max(8, Math.floor(radialSegments));
+      const tubular = Math.max(6, Math.floor(tubularSegments));
+      for (let i = 0; i <= radial; i++) {
+        const u = i / radial, phi = u * Math.PI * 2;
+        const cp = Math.cos(phi), sp = Math.sin(phi);
+        for (let j = 0; j <= tubular; j++) {
+          const v = j / tubular, theta = v * Math.PI * 2;
+          const ct = Math.cos(theta), st = Math.sin(theta);
+          const ring = majorRadius + tubeRadius * ct;
+          pos.push(ring * cp, tubeRadius * st, ring * sp);
+          nor.push(ct * cp, st, ct * sp);
+          uv.push(u, v);
+        }
+      }
+      const row = tubular + 1;
+      for (let i = 0; i < radial; i++) {
+        for (let j = 0; j < tubular; j++) {
+          const a = i * row + j, b = (i + 1) * row + j;
+          const c = b + 1, d = a + 1;
+          ind.push(a, d, b, b, d, c);
+        }
+      }
+      return finish(pos, nor, uv, ind);
+    },
+
     /** Flat plane on the XZ axes, facing +Y. */
     plane(width = 1, depth = 1, segX = 1, segZ = 1) {
       const pos = [], nor = [], uv = [], ind = [];
