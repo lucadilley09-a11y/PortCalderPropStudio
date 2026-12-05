@@ -1,5 +1,5 @@
 // Offline support: the whole app is cached on first visit. Bump VERSION when files change.
-const VERSION = 'pcps-v4.0.0';
+const VERSION = 'pcps-v4.0.1';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',

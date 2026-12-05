@@ -264,7 +264,7 @@
     openSheet('help', 'How it works', () => {
       const b = body();
       const rows = [
-        ['Look around', 'Drag empty space. Two fingers: pinch to zoom, drag to slide the view. Mouse: right-drag slides, wheel zooms.'],
+        ['Look around', 'Drag empty space. Two fingers: pinch to zoom, drag to slide the view. Mouse: right-drag slides, wheel zooms. Touchpad: two-finger swipe turns, pinch zooms.'],
         ['Select', 'Tap a part. Long-press (or Shift+click, or Multi) to pick several. Tap empty space to let go. Double-tap to zoom to a part.'],
         ['Move', 'Drag a selected part: it slides over the floor and sits on top of, or against, other parts. The coloured arrows move it along one direction (green is up).'],
         ['Size and turn', 'Size: pull a dot to stretch that side. Turn: drag a dot round its ring. The magnet button sets the snap step.'],

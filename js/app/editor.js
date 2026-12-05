@@ -218,7 +218,7 @@
           if (h && this.tool === 'paint') { g = { kind: 'paint', done: new Set([h.part.id]) }; this.paint([h.part.id]); }
           else if (h && this.sel.has(h.part.id) && !h.part.locked && this.tool !== 'paint') { this._dragStart(h); this._dragTo(cur.x, cur.y); g = { kind: 'drag' }; }
           else if (e.pointerType === 'mouse' && g.shift) g = { kind: 'pan' };
-          else { g = { kind: 'orbit' }; View().orbitBy(cur.x - g.sx || dx, 0); }
+          else { const ox = cur.x - g.sx, oy = cur.y - g.sy; g = { kind: 'orbit' }; View().orbitBy(ox, oy); }
         }
       });
       const up = (e) => {
@@ -235,7 +235,18 @@
       canvas.addEventListener('pointerup', up);
       canvas.addEventListener('pointercancel', up);
       canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-      canvas.addEventListener('wheel', (e) => { e.preventDefault(); View().zoomBy(Math.pow(1.0018, e.ctrlKey ? e.deltaY * 4 : e.deltaY)); }, { passive: false });
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (View().mode !== 'edit') return;
+        // Touchpad pinch arrives as ctrl+wheel: zoom. A two-finger touchpad swipe (small pixel
+        // deltas, or any sideways delta) turns the view. A real mouse wheel (big notches) zooms.
+        const pad = !e.ctrlKey && e.deltaMode === 0 && (e.deltaX !== 0 || (Math.abs(e.deltaY) < 50 && e.deltaY % 1 !== 0) || Math.abs(e.deltaY) < 8);
+        if (pad) View().orbitBy(-e.deltaX, -e.deltaY);
+        else View().zoomBy(Math.pow(1.0018, e.ctrlKey ? e.deltaY * 4 : e.deltaY));
+      }, { passive: false });
+      // Stop browser page-zoom (ctrl+wheel, touchpad pinch) and long-press menus on the UI.
+      window.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+      document.addEventListener('contextmenu', (e) => { if (!e.target.closest || !e.target.closest('input,textarea')) e.preventDefault(); });
       ['gesturestart', 'gesturechange', 'gestureend'].forEach((n) => document.addEventListener(n, (e) => e.preventDefault()));
       this._buildGizmo();
     },
