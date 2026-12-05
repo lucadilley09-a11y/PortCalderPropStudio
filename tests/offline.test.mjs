@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+const BASE = process.env.BASE || 'http://localhost:8123';
+const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } });
+const page = await ctx.newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+await page.goto(BASE + '/index.html');
+await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 15000 }).catch(() => {});
+await page.reload(); await page.waitForTimeout(1500);
+await ctx.setOffline(true);
+await page.reload(); await page.waitForTimeout(2000);
+const ok = await page.evaluate(() => !!(window.PS && PS.View && PS.View.engine && PS.Doc.prop));
+console.log(ok ? 'PASS works offline after first visit' : 'FAIL offline');
+const man = await page.evaluate(async () => { const r = await fetch('manifest.webmanifest'); return (await r.json()).name; }).catch((e) => 'ERR ' + e.message);
+console.log('manifest:', man);
+console.log(errs.join('\n') || 'no page errors'); await browser.close();

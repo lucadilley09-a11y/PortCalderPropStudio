@@ -1,0 +1,19 @@
+{
+  "name": "Port Calder Prop Studio",
+  "short_name": "Prop Studio",
+  "description": "Build game props with touch or mouse and export .glb files for Godot.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#16181b",
+  "theme_color": "#16181b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    { "action": "./", "accept": { "application/json": [".pcps"], "model/gltf-binary": [".glb"] } }
+  ]
+}

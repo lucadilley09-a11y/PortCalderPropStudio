@@ -1,0 +1,172 @@
+{
+  "format": "pcps-queue",
+  "version": 1,
+  "title": "Fission Factory props",
+  "items": [
+    {
+      "id": "ff-shed",
+      "name": "Shed",
+      "desc": "Grandpa Walt's old tool shed. Jim sleeps here at the start.",
+      "size": "About 3 m wide, 2.6 m tall, 2.4 m deep",
+      "notes": "Keep it hollow inside with a door opening at least 0.9 m wide and 2 m tall. Front faces the FRONT arrow.",
+      "intent": "Neglected rural timber tool shed on an inherited acre. Weathered vertical boards, rusty corrugated tin roof sloping back, open doorway, one grimy window. Walkable interior for a sleeping cot. Moody, lived-in, Schedule I-like grime.",
+      "target": [
+        3,
+        2.6,
+        2.4
+      ],
+      "category": "building",
+      "wear": 2
+    },
+    {
+      "id": "ff-well",
+      "name": "Well",
+      "desc": "Dead stone well with a little roof, crank and bucket.",
+      "size": "About 1.6 m wide, 2.4 m tall",
+      "notes": "Leave the shaft open in the middle.",
+      "intent": "Old dry farm well: round stone or block wall about 0.8 m high, two timber posts, small pitched roof, winch axle with crank handle, rope and bucket. Weathered and dirty.",
+      "target": [
+        1.6,
+        2.4,
+        1.6
+      ],
+      "category": "structure",
+      "wear": 2
+    },
+    {
+      "id": "ff-fence",
+      "name": "Fence panel",
+      "desc": "One section of weathered post-and-rail fence.",
+      "size": "2.4 m long, 1.2 m tall",
+      "notes": "Posts at both ends so panels can sit in a row.",
+      "intent": "Rural wooden post-and-rail fence segment, two posts at the ends, two or three rails, slightly crooked and grey with age. Tileable along X.",
+      "target": [
+        2.4,
+        1.2,
+        0.15
+      ],
+      "category": "structure",
+      "wear": 1
+    },
+    {
+      "id": "ff-crank",
+      "name": "Hand-crank charger",
+      "desc": "Jim's first power item: a hand-crank dynamo for charging a phone.",
+      "size": "About 50 cm wide, 40 cm tall",
+      "notes": "Make the handle its own part named Crank so the game can spin it.",
+      "intent": "Small home-made hand-crank generator bolted to a scrap wooden board: chunky dynamo body, side crank with knob, little analogue gauge, cable with phone plug. Dirty metal and worn paint, about 30 to 50 cm.",
+      "target": [
+        0.5,
+        0.4,
+        0.35
+      ],
+      "category": "machine",
+      "wear": 2
+    },
+    {
+      "id": "ff-battery",
+      "name": "Car battery",
+      "desc": "Old lead-acid car battery for storing power.",
+      "size": "30 x 18 x 20 cm",
+      "notes": "Two terminals on top, red and black.",
+      "intent": "Standard 12 V car battery, black plastic case with grime, two lead terminals with red and black caps, carry handle. Real size.",
+      "target": [
+        0.3,
+        0.2,
+        0.18
+      ],
+      "category": "item",
+      "wear": 1
+    },
+    {
+      "id": "ff-scrap",
+      "name": "Scrap pile",
+      "desc": "Heap of junk Jim can pick through for parts.",
+      "size": "About 2 x 1 x 2 m",
+      "notes": "Mix of sheet metal, pipes, a tyre and broken boards.",
+      "intent": "Low heap of farm scrap: bent tin sheets, rusty pipes, an old tyre, broken planks, a bucket. Irregular, rusty and dirty.",
+      "target": [
+        2,
+        1,
+        2
+      ],
+      "category": "clutter",
+      "wear": 2
+    },
+    {
+      "id": "ff-drum",
+      "name": "Oil drum",
+      "desc": "55-gallon steel drum, dented and rusty.",
+      "size": "58 cm across, 88 cm tall",
+      "notes": "Two raised ribs around the middle.",
+      "intent": "Standard 200 L steel oil drum with rolling ribs and lid rim, faded paint over rust. Real size.",
+      "target": [
+        0.58,
+        0.88,
+        0.58
+      ],
+      "category": "item",
+      "wear": 2
+    },
+    {
+      "id": "ff-crate",
+      "name": "Wooden crate",
+      "desc": "Rough slatted crate for storage.",
+      "size": "About 80 cm cube",
+      "notes": "",
+      "intent": "Rough wooden shipping crate with frame battens and a diagonal brace, grey-brown weathered timber.",
+      "target": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "category": "item",
+      "wear": 1
+    },
+    {
+      "id": "ff-farmhouse",
+      "name": "Farmhouse",
+      "desc": "Old two-storey farmhouse, outside only.",
+      "size": "About 10 m wide, 8 m tall, 7 m deep",
+      "notes": "Front porch facing the FRONT arrow. The inside does not need to exist yet.",
+      "intent": "Run-down two-storey farmhouse: weathered painted clapboard walls, pitched tin or shingle roof, chimney, covered front porch with posts, dark windows. Exterior shell.",
+      "target": [
+        10,
+        8,
+        7
+      ],
+      "category": "building",
+      "wear": 2
+    },
+    {
+      "id": "ff-mailbox",
+      "name": "Mailbox",
+      "desc": "Rural mailbox on a post.",
+      "size": "About 1.2 m tall",
+      "notes": "Little flag on the side.",
+      "intent": "Classic rural roadside mailbox: rounded-top metal box with door and flag on a wooden post. Dented, faded.",
+      "target": [
+        0.25,
+        1.25,
+        0.5
+      ],
+      "category": "item",
+      "wear": 1
+    },
+    {
+      "id": "ff-sign",
+      "name": "Road sign",
+      "desc": "Country road sign on a post.",
+      "size": "About 2.2 m tall",
+      "notes": "Leave the face blank; the game adds the words.",
+      "intent": "Rural road sign: metal sign plate on a galvanised or wooden post, bolts, slightly bent, weathered.",
+      "target": [
+        0.9,
+        2.2,
+        0.1
+      ],
+      "category": "structure",
+      "wear": 1
+    }
+  ]
+}
