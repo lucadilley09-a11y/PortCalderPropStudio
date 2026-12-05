@@ -86,9 +86,10 @@
         }
         if (steps === this.maxFixedSteps) this._acc = 0;
       }
-      if (this.onUpdate) this.onUpdate(dt, this.time);
+      const keep = this.onUpdate ? this.onUpdate(dt, this.time) : true;
 
-      this.renderer.render(this.scene, this.camera);
+      // onUpdate may return false to skip drawing an unchanged frame.
+      if (keep !== false) this.renderer.render(this.scene, this.camera);
       this.input.endFrame();
 
       const cpu = performance.now() - t0;
@@ -96,6 +97,7 @@
       this._fpsFrames++;
       this._fpsTime += (now - (this._prevNow || now)) / 1000;
       this._prevNow = now;
+      if (keep === false) { this._fpsFrames = 0; this._fpsTime = 0; this._cpuAcc = 0; }
       if (this._fpsTime >= 0.5) {
         this.fps = this._fpsFrames / this._fpsTime;
         this.cpuMs = this._cpuAcc / this._fpsFrames;

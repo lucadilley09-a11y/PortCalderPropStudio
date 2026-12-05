@@ -1,12 +1,152 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Port Calder Prop Studio</title><link rel="stylesheet" href="css/style.css"></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no,interactive-widget=resizes-content">
+<meta name="theme-color" content="#16181b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Touch-friendly 3D prop builder that exports .glb files for Godot.">
+<title>Port Calder Prop Studio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2"/><path d="m9 21 2.5-6 3 2.5V22M7 11.5l3-3.5h4l2.5 4.5L19 13M11.5 8 10 14.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></symbol>
+    <symbol id="i-size" viewBox="0 0 24 24"><rect x="4" y="9" width="11" height="11" rx="1.5"/><path d="M13 4h7v7M20 4l-7 7"/></symbol>
+    <symbol id="i-turn" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></symbol>
+    <symbol id="i-paint" viewBox="0 0 24 24"><path d="M19 11V5a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1Z"/><path d="M12 12v3M10 15h4v6h-4z"/></symbol>
+    <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4Z"/><path d="M6 8h4M14 8h4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-mirror" viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 2.5"/><path d="M9 7 3 17h6zM15 7l6 10h-6z"/></symbol>
+    <symbol id="i-array" viewBox="0 0 24 24"><rect x="3" y="9" width="5" height="6" rx="1"/><rect x="10" y="9" width="5" height="6" rx="1"/><rect x="17" y="9" width="4" height="6" rx="1"/></symbol>
+    <symbol id="i-group" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M15 3h5a1 1 0 0 1 1 1v5M9 21H4a1 1 0 0 1-1-1v-5" stroke-dasharray="2 2"/></symbol>
+    <symbol id="i-ungroup" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3v11M8 10l4 4 4-4"/><path d="M4 18h16" stroke-width="2.6"/></symbol>
+    <symbol id="i-rot90" viewBox="0 0 24 24"><path d="M7 7h8a4 4 0 0 1 4 4v8"/><path d="m10 4-3 3 3 3"/><rect x="4" y="13" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-select" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/><path d="M16 16h5M18.5 13.5v5"/></symbol>
+    <symbol id="i-jump" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M12 8v7M8 10h8M9 21l3-6 3 6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.2v.1"/></symbol>
+  </defs>
+</svg>
+
 <canvas id="view" aria-label="3D workspace"></canvas>
-<header class="topbar"><div class="brand"><span class="brand-mark">PC</span><div><strong>PORT CALDER</strong><small>PROP STUDIO</small></div></div><div class="tools"><button class="tool active" data-tool="select" title="Select (Q)">↖ <span>Select</span></button><button class="tool" data-tool="move" title="Move (W)">✥ <span>Move</span></button><button class="tool" data-tool="rotate" title="Rotate (E)">⟳ <span>Rotate</span></button><button class="tool" data-tool="scale" title="Scale (R)">⤢ <span>Scale</span></button><i></i><button id="undo" class="iconbtn" title="Undo">↶</button><button id="redo" class="iconbtn" title="Redo">↷</button></div><div class="top-actions"><span id="saveState">All changes saved</span><button id="save" class="primary">Save project</button><button id="export" class="iconbtn" title="Export project">⇩</button></div></header>
-<aside class="panel left" id="assets"><div class="panel-head"><div><b>Library</b><small>Build your object</small></div><button class="closepanel" data-close="assets">×</button></div><div class="search"><span>⌕</span><input id="assetSearch" placeholder="Search assets"></div><div class="tabs"><button class="tab active" data-tab="create">Create</button><button class="tab" data-tab="library">My assets</button></div><div id="createPane"><div class="section-label">BASIC SHAPES</div><div class="shape-grid"><button data-shape="box"><span class="shape-icon">▰</span>Cube</button><button data-shape="sphere"><span class="shape-icon">●</span>Sphere</button><button data-shape="cylinder"><span class="shape-icon">⬭</span>Cylinder</button><button data-shape="cone"><span class="shape-icon">△</span>Cone</button><button data-shape="plane"><span class="shape-icon">▱</span>Plane</button><button data-shape="torus"><span class="shape-icon">◎</span>Ring</button></div><div class="section-label">READY-MADE PROPS</div><div class="asset-list"><button data-prop="bench"><span>▤</span><div>Park bench<small>Furniture</small></div><b>＋</b></button><button data-prop="streetlight"><span>♧</span><div>Streetlight<small>Street furniture</small></div><b>＋</b></button><button data-prop="crate"><span>▦</span><div>Wooden crate<small>Storage</small></div><b>＋</b></button><button data-prop="bollard"><span>▮</span><div>Street bollard<small>Street furniture</small></div><b>＋</b></button><button data-prop="barrier"><span>▰</span><div>Road barrier<small>Street furniture</small></div><b>＋</b></button><button data-prop="trashcan"><span>▤</span><div>Public bin<small>Street furniture</small></div><b>＋</b></button><button data-prop="planter"><span>▥</span><div>Concrete planter<small>Environment</small></div><b>＋</b></button><button data-prop="pallet"><span>▤</span><div>Wooden pallet<small>Storage</small></div><b>＋</b></button><button data-prop="sign"><span>▣</span><div>Street sign<small>Street furniture</small></div><b>＋</b></button></div><div class="hint"><b>quick start</b><br>choose a prop to place it in front of your camera. select it to move, rotate, scale, or rename it.</div></div><div id="libraryPane" hidden><div class="empty-state">Your saved assets will appear here.</div></div></aside>
-<aside class="panel right" id="inspector"><div class="panel-head"><div><b>Properties</b><small id="selectedName">Nothing selected</small></div><button class="closepanel" data-close="inspector">×</button></div><div id="noSelection" class="empty-state">Select an object in the workspace to edit its properties.</div><div id="propertyContent" hidden><div class="section-label">TRANSFORM</div><div class="field"><label>Position</label><div class="triple"><input data-transform="position" data-axis="0" type="number" step="0.1"><input data-transform="position" data-axis="1" type="number" step="0.1"><input data-transform="position" data-axis="2" type="number" step="0.1"></div></div><div class="field"><label>Rotation</label><div class="triple"><input data-transform="rotation" data-axis="0" type="number" step="1"><input data-transform="rotation" data-axis="1" type="number" step="1"><input data-transform="rotation" data-axis="2" type="number" step="1"></div></div><div class="field"><label>Scale</label><div class="triple"><input data-transform="scale" data-axis="0" type="number" step="0.1"><input data-transform="scale" data-axis="1" type="number" step="0.1"><input data-transform="scale" data-axis="2" type="number" step="0.1"></div></div><div class="section-label">APPEARANCE</div><div class="field"><label>Base color</label><input id="color" type="color" value="#a5a8ad"></div><div class="field"><label>Roughness <output id="roughOut">0.72</output></label><input id="roughness" type="range" min="0" max="1" step="0.01" value="0.72"></div><div class="field"><label>Metallic <output id="metalOut">0.05</output></label><input id="metallic" type="range" min="0" max="1" step="0.01" value="0.05"></div><div class="field"><label>Object name</label><input id="objectName" type="text"></div><button id="duplicate" class="widebtn">Duplicate object</button><button id="delete" class="dangerbtn">Delete object</button></div></aside>
-<div class="viewport-tools"><button id="toggleLeft" title="Toggle library">▤</button><button id="toggleRight" title="Toggle properties">☷</button><span class="separator"></span><div class="camera-switch"><button data-camera="first">First person</button><button data-camera="free" class="active">Free camera</button></div><button id="frameSelected" class="view-action" title="Frame selection (F)">⌖ <span>Frame</span></button><button id="frameAll" class="view-action" title="Frame all objects (Home)">▣ <span>All</span></button><span class="spacer"></span><span class="viewport-label">WORKSPACE <b>01</b></span></div>
-<div class="bottom-bar"><div class="mode-status"><span class="status-dot"></span><span id="modeLabel">Select mode</span><span class="muted">·</span><span id="objectCount">0 objects</span></div><div class="bottom-center"><button id="toggleHierarchy">▤ &nbsp;Hierarchy</button><button id="toggleStats">Performance</button></div><div class="help-shortcuts">WASD move&nbsp;&nbsp; · &nbsp;&nbsp;right-drag to look&nbsp;&nbsp; · &nbsp;&nbsp;Esc cancel</div></div>
-<div id="hierarchy" class="hierarchy" hidden><div class="hier-head"><b>Scene hierarchy</b><button id="closeHierarchy">×</button></div><div id="objectTree"></div></div><div id="toast" role="status"></div><div id="error"></div>
-<script src="js/engine/core.js"></script><script src="js/engine/math.js"></script><script src="js/engine/geometry.js"></script><script src="js/engine/gl.js"></script><script src="js/engine/shaders.js"></script><script src="js/engine/scene.js"></script><script src="js/engine/renderer.js"></script><script src="js/engine/input.js"></script><script src="js/engine/spatial.js"></script><script src="js/engine/controls.js"></script><script src="js/engine/engine.js"></script><script src="js/studio.js"></script><script src="js/stage2.js"></script>
-</body></html>
+<svg id="gizmo" aria-hidden="true"></svg>
+
+<header id="tl" class="bar">
+  <button class="ib" id="bMenu" title="Menu" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+  <button id="bTitle" class="title" title="Requests and props">
+    <span class="t-name" id="propName">Untitled prop</span>
+    <span class="t-sub" id="propSub">0 parts</span>
+  </button>
+</header>
+<div id="brief" class="brief" hidden></div>
+
+<div id="tr" class="bar">
+  <button class="ib" id="bUndo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg><use href="#i-undo"/></svg></button>
+  <button class="ib" id="bRedo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg><use href="#i-redo"/></svg></button>
+  <i class="sep"></i>
+  <button class="ib" id="bFrame" title="Zoom to fit (F)" aria-label="Zoom to fit"><svg><use href="#i-frame"/></svg></button>
+  <button class="ib" id="bWalk" title="Walk around it" aria-label="Walk preview"><svg><use href="#i-walk"/></svg></button>
+</div>
+
+<div id="ctx" class="bar ctx" hidden>
+  <button class="cb" data-op="duplicate" title="Duplicate (Ctrl+D)"><svg><use href="#i-copy"/></svg><span>Copy</span></button>
+  <button class="cb" data-op="mirror" title="Mirror (M)"><svg><use href="#i-mirror"/></svg><span>Mirror</span></button>
+  <button class="cb" data-op="array" title="Make a row"><svg><use href="#i-array"/></svg><span>Row</span></button>
+  <button class="cb" data-op="rot90" title="Turn 90° (R)"><svg><use href="#i-rot90"/></svg><span>Turn 90°</span></button>
+  <button class="cb" data-op="drop" title="Drop down onto what is below"><svg><use href="#i-drop"/></svg><span>Drop</span></button>
+  <button class="cb" data-op="group" title="Group (G)"><svg><use href="#i-group"/></svg><span>Group</span></button>
+  <button class="cb" data-op="details" title="Details"><svg><use href="#i-sliders"/></svg><span>Details</span></button>
+  <button class="cb danger" data-op="delete" title="Delete (Del)"><svg><use href="#i-trash"/></svg><span>Delete</span></button>
+</div>
+
+<nav id="dock" class="bar dock">
+  <button class="db add" id="bAdd" title="Add parts (A)"><svg><use href="#i-plus"/></svg><span>Add</span></button>
+  <i class="sep"></i>
+  <button class="db" data-tool="move" title="Move (1)"><svg><use href="#i-move"/></svg><span>Move</span></button>
+  <button class="db" data-tool="resize" title="Size (2)"><svg><use href="#i-size"/></svg><span>Size</span></button>
+  <button class="db" data-tool="rotate" title="Turn (3)"><svg><use href="#i-turn"/></svg><span>Turn</span></button>
+  <button class="db" data-tool="paint" title="Paint (4)"><svg><use href="#i-paint"/></svg><span>Paint</span></button>
+  <i class="sep"></i>
+  <button class="db" id="bMulti" title="Select several (hold Shift, or long-press a part)"><svg><use href="#i-select"/></svg><span>Multi</span></button>
+  <button class="db snap" id="bSnap" title="Snap step (S)"><svg><use href="#i-magnet"/></svg><span id="snapLabel">5 cm</span></button>
+</nav>
+
+<div id="hint" class="hint" hidden></div>
+
+<section id="sheet" class="sheet" hidden>
+  <div class="sheet-head"><div class="tabs" id="sheetTabs"></div><button class="ib" id="sheetClose" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</section>
+
+<aside id="panel" class="panel" hidden>
+  <div class="panel-head"><b id="panelTitle"></b><button class="ib" id="panelClose" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+  <div class="panel-body" id="panelBody"></div>
+  <div class="panel-foot" id="panelFoot"></div>
+</aside>
+
+<div id="pop" class="pop" hidden></div>
+
+<div id="walkUI" hidden>
+  <div id="stick"><div id="knob"></div></div>
+  <div class="walk-btns bar">
+    <button class="db" id="wCam"><svg><use href="#i-cam"/></svg><span>Third person</span></button>
+    <button class="db" id="wJump"><svg><use href="#i-jump"/></svg><span>Jump</span></button>
+    <button class="db" id="wExit"><svg><use href="#i-x"/></svg><span>Back to building</span></button>
+  </div>
+  <div class="walk-help">Drag to look · stick or WASD to walk · Space jumps</div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileOpen" accept=".pcps,.glb,.json,application/json,model/gltf-binary" hidden>
+<div id="fatal" hidden></div>
+
+<script src="js/engine/core.js"></script>
+<script src="js/engine/math.js"></script>
+<script src="js/engine/geometry.js"></script>
+<script src="js/engine/gl.js"></script>
+<script src="js/engine/shaders.js"></script>
+<script src="js/engine/scene.js"></script>
+<script src="js/engine/renderer.js"></script>
+<script src="js/engine/input.js"></script>
+<script src="js/engine/engine.js"></script>
+<script src="js/app/util.js"></script>
+<script src="js/app/shapes.js"></script>
+<script src="js/app/textures.js"></script>
+<script src="js/app/materials.js"></script>
+<script src="js/app/doc.js"></script>
+<script src="js/app/queue-seed.js"></script>
+<script src="js/app/templates.js"></script>
+<script src="js/app/cleanup.js"></script>
+<script src="js/app/glb.js"></script>
+<script src="js/app/thumbs.js"></script>
+<script src="js/app/view.js"></script>
+<script src="js/app/editor.js"></script>
+<script src="js/app/main.js"></script>
+</body>
+</html>
